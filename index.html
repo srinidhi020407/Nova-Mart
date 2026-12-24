@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaMart | Vibrant Lifestyle & Tech Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="promo-bar">
+    🎉 Mega Festive Sale! Use code <strong>NOVA20</strong> at checkout for 20% OFF your order!
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo" onclick="resetFilters()">
+        <span class="logo-icon">🛍️</span> Nova<span>Mart</span>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search gadgets, fashion, home decor..." oninput="filterProducts()" />
+        <button onclick="filterProducts()">🔍</button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-btn orders-btn" onclick="openOrdersModal()">
+          📦 Orders <span id="orderBadge" class="badge">0</span>
+        </button>
+        <button class="nav-btn auth-btn" id="authBtn" onclick="handleAuthClick()">
+          👤 Sign In
+        </button>
+        <button class="nav-btn cart-btn" onclick="toggleCart()">
+          🛒 Cart <span id="cartBadge" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">✨ NEW SEASON COLLECTION</span>
+      <h1>Shop Bold. Live Colorful.</h1>
+      <p>Discover curated tech, aesthetic lifestyle gear, and everyday essentials delivered fast across India.</p>
+      <div class="hero-buttons">
+        <a href="#catalog" class="btn-primary">Explore Store</a>
+        <button class="btn-secondary" onclick="openOrdersModal()">Track My Orders</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Section -->
+  <main class="container" id="catalog">
+    <div class="filter-bar">
+      <div class="category-pills" id="categoryPills">
+        <button class="pill active" onclick="setCategory('All', this)">All Products</button>
+        <button class="pill" onclick="setCategory('Electronics', this)">🎧 Electronics</button>
+        <button class="pill" onclick="setCategory('Fashion', this)">👟 Fashion</button>
+        <button class="pill" onclick="setCategory('Home & Desk', this)">🪴 Home & Desk</button>
+        <button class="pill" onclick="setCategory('Fitness', this)">⚡ Fitness</button>
+      </div>
+
+      <div class="sort-box">
+        <label for="sortSelect">Sort by:</label>
+        <select id="sortSelect" onchange="filterProducts()">
+          <option value="featured">Featured</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <!-- Slide-Out Shopping Cart Drawer -->
+  <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h2>Your Shopping Cart 🛒</h2>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="promo-input-group">
+      <input type="text" id="promoCodeInput" placeholder="Promo code (try NOVA20)" />
+      <button onclick="applyPromoCode()">Apply</button>
+    </div>
+    <p id="promoMessage" class="promo-msg"></p>
+
+    <div class="cart-summary">
+      <div class="summary-row"><span>Subtotal</span><span id="subtotalText">₹0</span></div>
+      <div class="summary-row discount-row" id="discountRow" style="display:none;">
+        <span>Discount (20%)</span><span id="discountText">-₹0</span>
+      </div>
+      <div class="summary-row"><span>GST (18%)</span><span id="taxText">₹0</span></div>
+      <div class="summary-row total-row"><span>Total Payable</span><span id="totalText">₹0</span></div>
+      <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+    </div>
+  </aside>
+
+  <!-- User Login / Register Modal -->
+  <div class="modal" id="authModal">
+    <div class="modal-header">
+      <h2 id="authTitle">Welcome Back 👋</h2>
+      <button class="close-btn" onclick="closeAllModals()">✕</button>
+    </div>
+    <p class="modal-subtitle" id="authSubtitle">Sign in to save your cart and track your order history.</p>
+    <form id="authForm" onsubmit="submitAuth(event)">
+      <div class="form-group" id="nameGroup" style="display:none;">
+        <label>Full Name</label>
+        <input type="text" id="userNameInput" placeholder="e.g., Srinidhi" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="userEmailInput" required placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="userPasswordInput" required placeholder="••••••••" />
+      </div>
+      <button type="submit" class="btn-primary full-width" id="authSubmitBtn">Sign In</button>
+    </form>
+    <p class="toggle-auth">
+      <span id="authSwitchText">New to NovaMart?</span>
+      <a href="#" onclick="toggleAuthMode(event)" id="authSwitchLink">Create an Account</a>
+    </p>
+  </div>
+
+  <!-- Order History Modal -->
+  <div class="modal orders-modal" id="ordersModal">
+    <div class="modal-header">
+      <h2>My Order History 📦</h2>
+      <button class="close-btn" onclick="closeAllModals()">✕</button>
+    </div>
+    <div id="ordersContainer" class="orders-list"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <footer class="footer">
+    <p>© 2026 NovaMart E-Commerce Storefront • Modular HTML, CSS & JavaScript Architecture</p>
+  </footer>
+
+  <!-- Modular Scripts -->
+  <script src="products.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
